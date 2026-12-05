@@ -25,9 +25,9 @@ export const en: Record<MessageKey, string> = {
   "form.fetch": "Fetch from MP and compute",
   "form.loadJson": "Load JSON",
   "form.demo": "Demo data",
-  "cli.summary": "Fetch with a command (needed on the public site)",
+  "cli.summary": "Fetch with a command",
   "cli.intro":
-    "The Materials Project API only allows direct browser requests (CORS) from materialsproject.org, so “Fetch from MP” does not work on the public site. Run the command below in a terminal and pick the saved JSON with “Load JSON” (several files can be selected at once).",
+    "Run the command below in a terminal and choose the saved files with “Load JSON”. You can select multiple files at once.",
   "cli.shell": "Shell",
   "cli.step1": "Put the API key in an environment variable",
   "cli.step2": "Download the data (updates with the composition, working ion and thermo type)",
@@ -192,7 +192,7 @@ export const en: Record<MessageKey, string> = {
   // Materials Project API
   "mp.noKey": "Enter a Materials Project API key",
   "mp.network":
-    "Could not reach the Materials Project API from the browser. The MP API does not allow browser requests (CORS) from sites other than materialsproject.org. Download the JSON with “Fetch with a command” below and load it.",
+    "Could not reach the Materials Project API. Try again or load JSON downloaded with “Fetch with a command” below.",
   "mp.http": "Materials Project API error: HTTP {status}{hint}",
   "mp.httpKeyHint": " (check your API key)",
   "mp.incomplete": "The Materials Project API response was incomplete. Fetch again.",

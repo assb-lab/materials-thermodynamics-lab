@@ -2,10 +2,9 @@ import { prepareEntries, type Entry } from "../core/entries";
 import { hullEnergy } from "../core/profile";
 import { t } from "../i18n";
 import { normalizeMpId } from "../core/mpid";
+import { MP_API_BASE, type MpFetch } from "../../data/mpTransport";
 
-export const MP_API_BASE = "https://api.materialsproject.org";
-/** Same-origin path proxied to MP_API_BASE by `vp dev` / `vp preview` (see vite.config.ts). */
-export const MP_DEV_PROXY = "/mp-api";
+export { MP_DEV_PROXY } from "../../data/mpTransport";
 
 export const THERMO_TYPES = ["GGA_GGA+U_R2SCAN", "GGA_GGA+U", "R2SCAN"] as const;
 export type ThermoType = (typeof THERMO_TYPES)[number];
@@ -150,7 +149,7 @@ export function curlCommand(
     : `curl -fsS -H "X-API-KEY: $MP_API_KEY" -o ${file} "${url}"`;
 }
 
-/** The browser refused the request (CORS / network), as opposed to an HTTP error from MP. */
+/** The request failed before Materials Project returned an HTTP response. */
 export class MpNetworkError extends Error {}
 
 export class MpHttpError extends Error {
@@ -167,7 +166,7 @@ export interface FetchOptions {
   baseUrl?: string;
   elements: string[];
   thermoType: ThermoType;
-  fetchFn?: typeof fetch;
+  fetchFn?: MpFetch;
   signal?: AbortSignal;
   onProgress?: (loaded: number, total: number | null) => void;
 }
@@ -176,7 +175,7 @@ export interface FetchOptions {
 export async function fetchThermoEntries(
   opts: FetchOptions,
 ): Promise<{ entries: Entry[]; energyBasis: EnergyBasis }> {
-  const fetchFn = opts.fetchFn ?? fetch.bind(globalThis);
+  const fetchFn = opts.fetchFn ?? fetch;
   if (!opts.apiKey.trim()) throw new Error(t("mp.noKey"));
   const docs: ThermoDoc[] = [];
   for (let page = 1; ; page++) {
@@ -188,7 +187,6 @@ export async function fetchThermoEntries(
       });
     } catch (e) {
       if ((e as Error).name === "AbortError") throw e;
-      // MP only sends CORS headers to materialsproject.org, so browsers block other origins.
       throw new MpNetworkError(t("mp.network"));
     }
     if (!res.ok) {
