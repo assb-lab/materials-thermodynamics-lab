@@ -23,9 +23,8 @@ export const zhCN: Record<MessageKey, string> = {
   "form.fetch": "从 MP 获取并计算",
   "form.loadJson": "载入 JSON",
   "form.demo": "演示数据",
-  "cli.summary": "使用命令获取（公开网站需要此方式）",
-  "cli.intro":
-    "Materials Project API 仅允许 materialsproject.org 的浏览器直接跨域请求 (CORS)，因此公开网站无法直接“从 MP 获取”。请在终端运行下方命令，再通过“载入 JSON”选择保存的文件（可同时选择多个文件）。",
+  "cli.summary": "使用命令获取",
+  "cli.intro": "在终端运行下方命令，再通过“载入 JSON”选择保存的文件。可以一次选择多个文件。",
   "cli.shell": "命令行环境",
   "cli.step1": "将 API key 写入环境变量",
   "cli.step2": "下载数据（随组成、工作离子和 thermo type 更新）",
@@ -171,8 +170,7 @@ export const zhCN: Record<MessageKey, string> = {
   "entries.missingRefs": "缺少以下元素的单质参考条目：{elements}",
   "profile.needOtherElements": "请输入包含 {ion} 之外其他元素的组成",
   "mp.noKey": "请输入 Materials Project API key",
-  "mp.network":
-    "浏览器无法连接 Materials Project API。该 API 不允许 materialsproject.org 之外网站的浏览器请求 (CORS)。请使用下方“使用命令获取”下载 JSON 后载入。",
+  "mp.network": "无法连接 Materials Project API。请重试，或载入通过下方“使用命令获取”保存的 JSON。",
   "mp.http": "Materials Project API 错误：HTTP {status}{hint}",
   "mp.httpKeyHint": "（请检查 API key）",
   "mp.incomplete": "Materials Project API 响应不完整。请重新获取。",

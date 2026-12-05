@@ -1,10 +1,7 @@
 import { buildHull, decompose, type Entry } from "../core/hull";
 import { normalizeMpId } from "../core/mpid";
 import { I18nError, t } from "../i18n";
-
-export const MP_API_BASE = "https://api.materialsproject.org";
-/** Same-origin path proxied to MP_API_BASE by `vp dev` / `vp preview` (see vite.config.ts). */
-export const MP_DEV_PROXY = "/mp-api";
+import { MP_API_BASE, type MpFetch } from "./mpTransport";
 
 export const THERMO_TYPES = ["GGA_GGA+U_R2SCAN", "GGA_GGA+U", "R2SCAN"] as const;
 export type ThermoType = (typeof THERMO_TYPES)[number];
@@ -129,6 +126,7 @@ export function curlCommand(elements: string[], thermoType: ThermoType, page = 1
 export interface FetchOptions {
   apiKey: string;
   baseUrl: string;
+  fetchFn?: MpFetch;
   elements: string[];
   thermoType: ThermoType;
   signal?: AbortSignal;
@@ -139,11 +137,12 @@ export interface FetchOptions {
 export async function fetchThermoDocs(opts: FetchOptions): Promise<ThermoDoc[]> {
   const key = opts.apiKey.trim();
   if (!key) throw new I18nError("mp.noKey");
+  const fetchFn = opts.fetchFn ?? fetch;
   const docs: ThermoDoc[] = [];
   for (let page = 1; ; page++) {
     let res: Response;
     try {
-      res = await fetch(thermoUrl(opts.elements, opts.thermoType, page, opts.baseUrl), {
+      res = await fetchFn(thermoUrl(opts.elements, opts.thermoType, page, opts.baseUrl), {
         headers: { "X-API-KEY": key, Accept: "application/json" },
         signal: opts.signal,
       });
