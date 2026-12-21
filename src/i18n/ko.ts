@@ -40,8 +40,6 @@ export const ko: Record<MessageKey, string> = {
   "key.stored": "두 도구가 API key와 저장 설정을 공유합니다.",
   "key.get": "key 발급",
   "key.delete": "삭제",
-  "key.cors":
-    "MP API는 브라우저의 직접 요청(CORS)을 허용하지 않아 호스팅된 사이트에서 가져오기에 실패할 수 있습니다. 이 경우 아래 curl 명령으로 JSON을 다운로드하여 불러오세요.",
   "data.title": "데이터",
   "data.none": "불러온 데이터 없음",
   "data.summary": "{n}개 항목 · 원소 {elements}",
@@ -120,7 +118,7 @@ export const ko: Record<MessageKey, string> = {
   "section.collinear": "세 단성분이 일직선상에 있습니다 (조성이 독립적이지 않습니다)",
   "mp.noKey": "API key를 입력하세요",
   "mp.network":
-    "MP API에 연결할 수 없습니다. 브라우저의 직접 요청(CORS)을 허용하지 않습니다. `vp dev` / `vp preview`로 실행하거나 curl 명령으로 다운로드한 JSON을 불러오세요.",
+    "MP API에 연결할 수 없습니다. 다시 시도하거나 curl 명령으로 다운로드한 JSON을 불러오세요.",
   "mp.http": "MP API 오류: HTTP {status}{hint}",
   "mp.httpKeyHint": " (API key를 확인하세요)",
   "mp.noData": "MP API 응답에 data가 없습니다",

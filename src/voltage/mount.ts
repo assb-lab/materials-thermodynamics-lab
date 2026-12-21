@@ -1,4 +1,5 @@
 import { registerPage } from "../pageBridge";
+import { browserMpTransport } from "../data/mpTransport";
 import { getApiKeySettings, load, save, setApiKeySettings } from "../storage";
 import template from "./template.html?raw";
 import { excludeEntries, parseExcludeList, type Entry, type ExcludeResult } from "./core/entries";
@@ -8,9 +9,6 @@ import { parseEntryFiles, parseEntrySet, serializeEntrySet, type EntrySet } from
 import {
   curlCommand,
   fetchThermoEntries,
-  MP_API_BASE,
-  MP_DEV_PROXY,
-  MpHttpError,
   MpNetworkError,
   type Shell,
   type ThermoType,
@@ -511,26 +509,17 @@ export function mountVoltage(root: HTMLElement, lang: Lang) {
     setStatus(() => t("status.fetching", { system: elements.join("-") }));
     try {
       const thermoType = thermoSelect.value as ThermoType;
-      const fetchFrom = (baseUrl: string) =>
-        fetchThermoEntries({
-          apiKey: apiKeyInput.value,
-          baseUrl,
-          elements,
-          thermoType,
-          signal,
-          onProgress: (n, total) => {
-            if (!signal.aborted)
-              setStatus(() => t("status.progress", { n, total: total ? ` / ${total}` : "" }));
-          },
-        });
-      let fetched;
-      try {
-        // `vp dev` / `vp preview` proxy the API on localhost; other servers return 404 there.
-        fetched = await fetchFrom(isLocalHost() ? MP_DEV_PROXY : MP_API_BASE);
-      } catch (e) {
-        if (!(isLocalHost() && e instanceof MpHttpError && e.status === 404)) throw e;
-        fetched = await fetchFrom(MP_API_BASE);
-      }
+      const fetched = await fetchThermoEntries({
+        apiKey: apiKeyInput.value,
+        ...browserMpTransport(),
+        elements,
+        thermoType,
+        signal,
+        onProgress: (n, total) => {
+          if (!signal.aborted)
+            setStatus(() => t("status.progress", { n, total: total ? ` / ${total}` : "" }));
+        },
+      });
       if (signal.aborted) return;
       setData({
         version: 1,
@@ -553,10 +542,6 @@ export function mountVoltage(root: HTMLElement, lang: Lang) {
     } finally {
       if (!signal.aborted) fetchButton.disabled = false;
     }
-  }
-
-  function isLocalHost(): boolean {
-    return ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   }
 
   // Terminal commands for downloading MP data outside the browser.

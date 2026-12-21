@@ -23,9 +23,9 @@ export const ja = {
   "form.fetch": "MP から取得して計算",
   "form.loadJson": "JSON を読み込む",
   "form.demo": "デモデータ",
-  "cli.summary": "コマンドで取得 (公開サイトではこちら)",
+  "cli.summary": "コマンドで取得",
   "cli.intro":
-    "Materials Project API はブラウザからの直接通信 (CORS) を materialsproject.org にしか許可していないため、公開サイトからは「MP から取得」できません。端末で次のコマンドを実行し、保存された JSON を「JSON を読み込む」で選んでください (複数ファイルをまとめて選択できます)。",
+    "端末で次のコマンドを実行し、保存した JSON を「JSON を読み込む」で選んでください (複数ファイルをまとめて選択できます)。",
   "cli.shell": "シェル",
   "cli.step1": "API key を環境変数に設定",
   "cli.step2": "データを取得 (組成・作動イオン・thermo type に合わせて自動で更新されます)",
@@ -189,7 +189,7 @@ export const ja = {
   // Materials Project API
   "mp.noKey": "Materials Project API key を入力してください",
   "mp.network":
-    "ブラウザから Materials Project API に接続できませんでした。MP API は materialsproject.org 以外からのブラウザ通信 (CORS) を許可していません。下の「コマンドで取得」で JSON を取得して読み込んでください。",
+    "Materials Project API に接続できませんでした。時間をおいて再試行するか、下の「コマンドで取得」で保存した JSON を読み込んでください。",
   "mp.http": "Materials Project API エラー: HTTP {status}{hint}",
   "mp.httpKeyHint": " (API key を確認してください)",
   "mp.incomplete": "Materials Project API の応答が不完全です。再取得してください",

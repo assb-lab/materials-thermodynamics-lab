@@ -36,8 +36,6 @@ export const zhCN: Record<MessageKey, string> = {
   "key.stored": "两个工具共用 API key 及其保存设置。",
   "key.get": "获取 key",
   "key.delete": "删除",
-  "key.cors":
-    "MP API 不允许浏览器直接跨域请求 (CORS)，因此托管网站上可能无法直接获取。此时请运行下方 curl 命令下载 JSON 后载入。",
   "data.title": "数据",
   "data.none": "尚未载入",
   "data.summary": "{n} 条数据 · 元素 {elements}",
@@ -112,8 +110,7 @@ export const zhCN: Record<MessageKey, string> = {
   "section.needThree": "需要且只能有三个端元",
   "section.collinear": "三个端元共线（组成不独立）",
   "mp.noKey": "请输入 API key",
-  "mp.network":
-    "无法连接 MP API。该 API 不允许浏览器直接跨域请求 (CORS)。请通过 `vp dev` / `vp preview` 运行，或载入使用 curl 命令下载的 JSON。",
+  "mp.network": "无法连接 MP API。请重试，或载入使用 curl 命令下载的 JSON。",
   "mp.http": "MP API 错误：HTTP {status}{hint}",
   "mp.httpKeyHint": "（请检查 API key）",
   "mp.noData": "MP API 响应中没有 data",

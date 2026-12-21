@@ -40,8 +40,6 @@ export const ja = {
   "key.stored": "API キーと保存設定は両画面で共通です。",
   "key.get": "key の取得",
   "key.delete": "削除",
-  "key.cors":
-    "MP API はブラウザからの直接通信 (CORS) を許可していないため、公開サイトでは直接取得できない場合があります。その場合は下の curl コマンドで取得した JSON を読み込んでください。",
 
   "data.title": "データ",
   "data.none": "未読み込み",
@@ -132,7 +130,7 @@ export const ja = {
 
   "mp.noKey": "API key を入力してください",
   "mp.network":
-    "MP API に接続できませんでした。MP API はブラウザからの直接通信 (CORS) を許可していないため、`vp dev` / `vp preview` で起動するか、curl コマンドで取得した JSON を読み込んでください。",
+    "MP API に接続できませんでした。時間をおいて再試行するか、curl コマンドで取得した JSON を読み込んでください。",
   "mp.http": "MP API エラー: HTTP {status}{hint}",
   "mp.httpKeyHint": " (API key を確認してください)",
   "mp.noData": "MP API の応答に data がありません",

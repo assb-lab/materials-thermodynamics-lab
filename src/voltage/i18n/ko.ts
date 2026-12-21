@@ -23,9 +23,9 @@ export const ko: Record<MessageKey, string> = {
   "form.fetch": "MP에서 가져와 계산",
   "form.loadJson": "JSON 불러오기",
   "form.demo": "데모 데이터",
-  "cli.summary": "명령으로 가져오기 (공개 사이트에서 필요)",
+  "cli.summary": "명령으로 가져오기",
   "cli.intro":
-    "Materials Project API는 materialsproject.org에서의 브라우저 직접 요청(CORS)만 허용하므로 공개 사이트에서는 “MP에서 가져오기”가 작동하지 않습니다. 터미널에서 아래 명령을 실행한 후 “JSON 불러오기”로 저장한 파일을 선택하세요(여러 파일을 함께 선택할 수 있습니다).",
+    "터미널에서 아래 명령을 실행하고 “JSON 불러오기”에서 저장한 파일을 선택하세요. 여러 파일을 한 번에 선택할 수 있습니다.",
   "cli.shell": "셸",
   "cli.step1": "API key를 환경 변수에 설정",
   "cli.step2": "데이터 다운로드 (조성, 작동 이온, thermo type에 따라 갱신)",
@@ -175,7 +175,7 @@ export const ko: Record<MessageKey, string> = {
   "profile.needOtherElements": "{ion} 이외의 원소를 포함하는 조성을 입력하세요",
   "mp.noKey": "Materials Project API key를 입력하세요",
   "mp.network":
-    "브라우저에서 Materials Project API에 연결할 수 없습니다. MP API는 materialsproject.org 이외의 사이트에서 브라우저 요청(CORS)을 허용하지 않습니다. 아래 “명령으로 가져오기”로 JSON을 다운로드한 후 불러오세요.",
+    "Materials Project API에 연결할 수 없습니다. 다시 시도하거나 아래 “명령으로 가져오기”에서 저장한 JSON을 불러오세요.",
   "mp.http": "Materials Project API 오류: HTTP {status}{hint}",
   "mp.httpKeyHint": " (API key를 확인하세요)",
   "mp.incomplete": "Materials Project API 응답이 불완전합니다. 다시 가져오세요.",

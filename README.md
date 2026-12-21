@@ -23,7 +23,17 @@ pnpm preview
 
 Vite+、Vite React プラグイン、Tailwind CSS、TanStack Router を使用しています。ビルド出力は `dist/` です。ハッシュルーティングを使うため、静的ホストのサブディレクトリでもルートごとの書き換え設定は不要です。
 
-`pnpm dev` と `pnpm preview` は `/mp-api` を Materials Project に中継します。静的ホストでは画面の取得コマンドで MP JSON を保存し、ファイルとして読み込みます。反応電位画面はエントリ JSON と pymatgen の ComputedEntry JSON も読み込めます。
+`pnpm dev` と Wisp 未設定時のローカル `pnpm preview` は `/mp-api` を Materials Project に中継します。通信できない場合は、画面の取得コマンドで保存した MP JSON を読み込めます。反応電位画面はエントリ JSON と pymatgen の ComputedEntry JSON も読み込めます。
+
+## GitHub Pages で MP データを取得
+
+Pages の Source を **GitHub Actions** に設定します。`main` への push またはワークフローの手動実行で、ビルドした `dist/` が配信されます。
+
+1. 公開サイトの Origin（例 `https://assb-lab.github.io`）を受け入れ、`api.materialsproject.org:443` への TCP 接続を許可する Wisp リレーを用意します。専用リレーの場合は接続先をこのホストとポートに制限できます。
+2. リポジトリの **Settings → Secrets and variables → Actions → Variables** で `VITE_MP_WISP_URL` にリレーの URL（例 `wss://relay.example.org/wisp/`）を設定し、ワークフローを実行します。他の静的ホストでも同じ環境変数を `pnpm build` に渡せます。
+3. 各利用者は画面に自分の Materials Project API キーを入力します。ビルド時に API キーを設定する必要はありません。
+
+アプリは静的ファイルとして配信し、MP への通信に Wisp リレーを使います。[libcurl.js](https://github.com/ading2210/libcurl.js/tree/2b6cff872414dd248437a9a9fe5cf84d62ecd64c)（LGPL-3.0-or-later）は初回の MP 取得時に読み込まれ、ブラウザ内で Materials Project との TLS 接続を確立します。リレーからは接続先が見えます。API キーと JSON 本文は TLS で暗号化されます。リレー未設定時は通常のブラウザ通信になり、MP の CORS 制限で接続できない場合は JSON インポートを使えます。
 
 ## 移植元とデータ
 

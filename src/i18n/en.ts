@@ -42,8 +42,6 @@ export const en: Record<MessageKey, string> = {
   "key.stored": "Both tools share the API key and its storage setting.",
   "key.get": "Get a key",
   "key.delete": "Delete",
-  "key.cors":
-    "The MP API does not allow direct browser requests (CORS), so fetching may fail on a hosted site. In that case, download the JSON with the curl command below and load it.",
 
   "data.title": "Data",
   "data.none": "Nothing loaded",
@@ -133,7 +131,7 @@ export const en: Record<MessageKey, string> = {
 
   "mp.noKey": "Enter your API key",
   "mp.network":
-    "Could not reach the MP API. It does not allow direct browser requests (CORS); run the app with `vp dev` / `vp preview`, or load JSON downloaded with the curl command.",
+    "Could not reach the MP API. Try again or load JSON downloaded with the curl command.",
   "mp.http": "MP API error: HTTP {status}{hint}",
   "mp.httpKeyHint": " (check your API key)",
   "mp.noData": "The MP API response has no data",

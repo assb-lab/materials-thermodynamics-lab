@@ -18,13 +18,12 @@ import {
   docsToEntries,
   fetchThermoDocs,
   IncompleteImportError,
-  MP_API_BASE,
-  MP_DEV_PROXY,
   parseThermoJson,
   THERMO_TYPES,
   type ThermoDoc,
   type ThermoType,
 } from "./data/mp";
+import { browserMpTransport } from "./data/mpTransport";
 import { Diagram, type Basis } from "./components/Diagram";
 import { Formula } from "./components/Formula";
 import { ReactionLinePanel, type EndpointOption } from "./components/ReactionLinePanel";
@@ -47,9 +46,6 @@ interface Computed {
   section: Section;
   endEnergies: (number | null)[];
 }
-
-/** The MP API sends CORS headers only to materialsproject.org; the local Vite server proxies it. */
-const IS_LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 
 const DEFAULT_ENDS = ["Li2S", "P2S5", "LiCl"];
 
@@ -214,7 +210,7 @@ export default function App() {
     try {
       const docs = await fetchThermoDocs({
         apiKey,
-        baseUrl: IS_LOCAL ? MP_DEV_PROXY : MP_API_BASE,
+        ...browserMpTransport(),
         elements: els,
         thermoType,
         signal: ctrl.signal,
@@ -470,7 +466,6 @@ export default function App() {
                 </>
               )}
             </p>
-            {!IS_LOCAL && <p className="hint">{t("key.cors")}</p>}
           </section>
 
           <section className="card stack">
